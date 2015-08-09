@@ -11,7 +11,9 @@ lrz(file, [options]);
   * `options.height {Number}` 同上
   * `options.quality {Number}` 图片压缩质量，取值 0 - 1，默认为0.7
 
+```js
 lrz.version
+```
 
 * 显示当前版本号
 
