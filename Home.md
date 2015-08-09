@@ -11,6 +11,9 @@ lrz(file, [options]);
   * `options.height {Number}` 同上
   * `options.quality {Number}` 图片压缩质量，取值 0 - 1，默认为0.7
 
+lrz.version
+
+* 显示当前版本号
 
 ## 返回值
 返回值是一个`promise`对象
@@ -22,7 +25,6 @@ lrz(file, [options]);
 * `catch(err)`
 
 * `always()`
-
 
 ## 一个例子
 ```js
