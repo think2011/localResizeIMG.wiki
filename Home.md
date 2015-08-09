@@ -28,7 +28,7 @@ lrz(file, [options]);
 ```js
 document.querySelector('input').addEventListener('change', function () {
     // this.files[0] 是用户选择的文件
-    lrz(this.files[0])
+    lrz(this.files[0], {width: 1024})
         .then(function (rst) {
             // 把处理的好的图片给用户看看呗
             var img = new Image();
