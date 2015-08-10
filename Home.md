@@ -21,6 +21,7 @@ lrz.version
 返回值是一个`promise`对象
 
 * `then(rst)`
+  * `rst.origin` 也就是file对象，里面存了一些图片文件的信息，例如大小，日期等。
   * `rst.base64` 生成后的图片base64，后端可以处理此字符串为图片
   * `rst.base64Len` 生成后的图片的大小，后端可以通过此值来校验是否传输完整
 
