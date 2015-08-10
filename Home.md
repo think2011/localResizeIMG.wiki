@@ -17,7 +17,7 @@ lrz.version
 
 * 显示当前版本号
 
-## 返回值
+## 返回
 返回值是一个`promise`对象
 
 * `then(rst)`
