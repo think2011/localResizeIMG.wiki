@@ -10,7 +10,7 @@ lrz(file, [options]);
   * `options.width {Number}` 图片最大不超过的宽度，默认为原图宽度，高度不设时会适应宽度。
   * `options.height {Number}` 同上
   * `options.quality {Number}` 图片压缩质量，取值 0 - 1，默认为0.7
-  * `fieldName` {String} 后端接收的字段名，默认：file
+  * `fieldName {String}` 后端接收的字段名，默认：file
 ```js
 lrz.version
 ```
