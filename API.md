@@ -15,8 +15,8 @@ lrz(file, [options]);
 ## 返回结果
 返回值是一个`promise`对象
 
-* `then(formData, rst)`
-  * `formData` 后端可处理的数据
+* `then(rst)`
+  * `rst.formData` 后端可处理的数据
   * `rst.origin` 也就是file对象，里面存了一些图片文件的信息，例如大小，日期等。
   * `rst.base64` 生成后的图片base64，后端可以处理此字符串为图片（建议用formData代替）
   * `rst.fileLen` 生成后的图片的大小，后端可以通过此值来校验是否传输完整
@@ -30,7 +30,7 @@ lrz(file, [options]);
 document.querySelector('input').addEventListener('change', function () {
     // this.files[0] 是用户选择的文件
     lrz(this.files[0], {width: 1024})
-        .then(function (formData, rst) {
+        .then(function (rst) {
             // 把处理的好的图片给用户看看呗
 
             var img = new Image();
@@ -43,9 +43,10 @@ document.querySelector('input').addEventListener('change', function () {
             return rst;
         })
 
-        .then(function (formData, rst) {
+        .then(function (rst) {
             // 这里该上传给后端啦
 
+            /* ==================================================== */
             // 原生ajax上传代码，所以看起来特别多 ╮(╯_╰)╭，但绝对能用
             // 其他框架，例如ajax处理formData略有不同，请自行google，baidu。
             var xhr = new XMLHttpRequest();
@@ -55,26 +56,23 @@ document.querySelector('input').addEventListener('change', function () {
                 if (xhr.status === 200) {
                     // 上传成功
                 } else {
-                    // 处理错误
+                    // 处理其他情况
                 }
-
-                console.log(xhr.status);
             };
 
             xhr.onerror = function () {
                 // 处理错误
-                console.log('error');
             };
 
             xhr.upload.onprogress = function (e) {
                 // 上传进度
                 var percentComplete = ((e.loaded / e.total) || 0) * 100;
-                console.log(percentComplete);
             };
 
             // 添加参数和触发上传
-            formData.append('a', '我是参数');
-            xhr.send(formData);
+            rst.formData.append('a', '我是参数');
+            xhr.send(rst.formData);
+            /* ==================================================== */
 
             return rst;
         })
