@@ -46,7 +46,7 @@ document.querySelector('input').addEventListener('change', function () {
         .then(function (formData, rst) {
             // 这里该上传给后端啦
 
-            // 原生ajax上传代码，所以看起来特别多 ╮(╯_╰)╭
+            // 原生ajax上传代码，所以看起来特别多 ╮(╯_╰)╭，但保证能用
             // 其他框架，例如ajax处理formData略有不同，请自行google，baidu。
             var xhr = new XMLHttpRequest();
             xhr.open('POST', 'http://localhost:5000/');
