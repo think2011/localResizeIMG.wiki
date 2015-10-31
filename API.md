@@ -32,6 +32,7 @@ document.querySelector('input').addEventListener('change', function () {
     lrz(this.files[0], {width: 1024})
         .then(function (formData, rst) {
             // 把处理的好的图片给用户看看呗
+
             var img = new Image();
             img.src = rst.base64;
 
@@ -45,7 +46,8 @@ document.querySelector('input').addEventListener('change', function () {
         .then(function (formData, rst) {
             // 这里该上传给后端啦
 
-            // 原生ajax上传代码
+
+            // 原生ajax上传代码，所以看起来特别多 ╮(╯_╰)╭
             // 其他框架，例如ajax处理formData略有不同，请自行google，baidu。
             var xhr = new XMLHttpRequest();
             xhr.open('POST', 'http://localhost:5000/');
