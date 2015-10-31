@@ -11,11 +11,6 @@ lrz(file, [options]);
   * `options.height {Number}` 同上
   * `options.quality {Number}` 图片压缩质量，取值 0 - 1，默认为0.7
   * `fieldName {String}` 后端接收的字段名，默认：file
-```js
-lrz.version
-```
-
-* 显示当前版本号
 
 ## 返回结果
 返回值是一个`promise`对象
@@ -49,6 +44,36 @@ document.querySelector('input').addEventListener('change', function () {
 
         .then(function (formData, rst) {
             // 这里该上传给后端啦
+
+            // 原生ajax上传代码
+            // 其他框架，例如ajax处理formData略有不同，请自行google，baidu。
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'http://localhost:5000/');
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    // 上传成功
+                } else {
+                    // 处理错误
+                }
+
+                console.log(xhr.status);
+            };
+
+            xhr.onerror = function () {
+                // 处理错误
+                console.log('error');
+            };
+
+            xhr.upload.onprogress = function (e) {
+                // 上传进度
+                var percentComplete = ((e.loaded / e.total) || 0) * 100;
+                console.log(percentComplete);
+            };
+
+            // 添加参数和触发上传
+            formData.append('a', '我是参数');
+            xhr.send(formData);
 
             return rst;
         })
