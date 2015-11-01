@@ -7,9 +7,9 @@ lrz(file, [options]);
 * `file` 通过 `input:file` 得到的文件，或者直接传入图片路径
 
 * `[options]` 这个参数允许忽略
-  * `options.width {Number}` 图片最大不超过的宽度，默认为原图宽度，高度不设时会适应宽度。
-  * `options.height {Number}` 同上
-  * `options.quality {Number}` 图片压缩质量，取值 0 - 1，默认为0.7
+  * `width {Number}` 图片最大不超过的宽度，默认为原图宽度，高度不设时会适应宽度。
+  * `height {Number}` 同上
+  * `quality {Number}` 图片压缩质量，取值 0 - 1，默认为0.7
   * `fieldName {String}` 后端接收的字段名，默认：file
 
 ## 返回结果
