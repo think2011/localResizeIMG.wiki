@@ -19,7 +19,8 @@ lrz(file, [options]);
   * `rst.formData` 后端可处理的数据
   * `rst.origin` 也就是file对象，里面存了一些图片文件的信息，例如大小，日期等。
   * `rst.base64` 生成后的图片base64，后端可以处理此字符串为图片（建议用formData代替）
-  * `rst.fileLen` 生成后的图片的大小，后端可以通过此值来校验是否传输完整
+  * `rst.fileLen` 生成后的图片的大小，后端可以通过此值来校验是否传输完整 (如果采用formData上传方式)
+  * `rst.base64Len` 生成后的base64的大小，后端可以通过此值来校验是否传输完整 (如果采用base64上传方式)
 
 * `catch(err)`
 
